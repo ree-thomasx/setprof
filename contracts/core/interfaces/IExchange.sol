@@ -28,12 +28,15 @@ interface IExchange {
     /**
      * Exchange some amount of takerToken for makerToken.
      *
-     * @param  _orderData  Arbitrary bytes data for any information to pass to the exchange
-     * @return uint256     The amount of makerToken received
+     * @param  _taker       Issuance order filler
+     * @param  _orderCount  Expected number of orders to execute
+     * @param  _orderData   Arbitrary bytes data for any information to pass to the exchange
      */
     function exchange(
+        address _taker,
+        uint _orderCount,
         bytes _orderData
     )
         external
-        returns (uint256);
+        returns (address[], uint256[]);
 }
