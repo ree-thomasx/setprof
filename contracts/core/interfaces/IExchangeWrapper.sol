@@ -15,8 +15,10 @@
 */
 
 pragma solidity 0.4.25;
+pragma experimental "ABIEncoderV2";
 
 import { OrderLibrary } from "../lib/OrderLibrary.sol";
+import { ExchangeWrapperLibrary } from "../lib/ExchangeWrapperLibrary.sol";
 
 /**
  * @title IExchangeWrapper
@@ -39,15 +41,12 @@ interface IExchangeWrapper {
      * fillQuantity                     Quantity of Set to be filled
      * attemptedFillQuantity            Quantity of Set taker attempted to fill
      *
-     * @param  _addresses               [maker, taker, makerToken]
-     * @param  _values                  [makerAssetAmount, orderCount, fillQuantity, attemptedFillQuantity]
      * @param  _orderData               Arbitrary bytes data for any information to pass to the exchange
      * @return  address[]               The addresses of required components
      * @return  uint256[]               The quantities of required components retrieved by the wrapper
      */
     function exchange(
-        address[3] _addresses,
-        uint256[4] _values,
+        ExchangeWrapperLibrary.ExchangeData _exchangeData,
         bytes _orderData
     )
         external
