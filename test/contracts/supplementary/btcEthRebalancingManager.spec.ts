@@ -391,7 +391,7 @@ contract('BTCETHRebalancingManager', accounts => {
         const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
         const nextSetNaturalUnit = await nextSet.naturalUnit.callAsync();
 
-        const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+        const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
           btcPrice,
           ethPrice,
           btcMultiplier,
@@ -407,7 +407,7 @@ contract('BTCETHRebalancingManager', accounts => {
         const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
         const nextSetUnits = await nextSet.getUnits.callAsync();
 
-        const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+        const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
           btcPrice,
           ethPrice,
           btcMultiplier,
@@ -445,9 +445,9 @@ contract('BTCETHRebalancingManager', accounts => {
       it('updates the auction start price correctly', async () => {
         await subject();
 
-        const auctionParameters = await rebalancingWrapper.getExpectedAuctionParameters(
-          btcPrice.div(new BigNumber(10 ** 18)),
-          ethPrice.div(new BigNumber(10 ** 18)),
+        const auctionParameters = await rebalancingWrapper.getExpectedBtcEthAuctionParameters(
+          btcPrice,
+          ethPrice,
           btcMultiplier,
           ethMultiplier,
           ONE_DAY_IN_SECONDS,
@@ -463,9 +463,9 @@ contract('BTCETHRebalancingManager', accounts => {
       it('updates the auction pivot price correctly', async () => {
         await subject();
 
-        const auctionParameters = await rebalancingWrapper.getExpectedAuctionParameters(
-          btcPrice.div(new BigNumber(10 ** 18)),
-          ethPrice.div(new BigNumber(10 ** 18)),
+        const auctionParameters = await rebalancingWrapper.getExpectedBtcEthAuctionParameters(
+          btcPrice,
+          ethPrice,
           btcMultiplier,
           ethMultiplier,
           ONE_DAY_IN_SECONDS,
@@ -509,7 +509,7 @@ contract('BTCETHRebalancingManager', accounts => {
           const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
           const nextSetNaturalUnit = await nextSet.naturalUnit.callAsync();
 
-          const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+          const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
             btcPrice,
             ethPrice,
             btcMultiplier,
@@ -525,7 +525,7 @@ contract('BTCETHRebalancingManager', accounts => {
           const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
           const nextSetUnits = await nextSet.getUnits.callAsync();
 
-          const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+          const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
             btcPrice,
             ethPrice,
             btcMultiplier,
@@ -556,7 +556,7 @@ contract('BTCETHRebalancingManager', accounts => {
           const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
           const nextSetNaturalUnit = await nextSet.naturalUnit.callAsync();
 
-          const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+          const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
             btcPrice,
             ethPrice,
             btcMultiplier,
@@ -572,7 +572,7 @@ contract('BTCETHRebalancingManager', accounts => {
           const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
           const nextSetUnits = await nextSet.getUnits.callAsync();
 
-          const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+          const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
             btcPrice,
             ethPrice,
             btcMultiplier,
@@ -584,9 +584,9 @@ contract('BTCETHRebalancingManager', accounts => {
         it('updates the auction start price correctly', async () => {
           await subject();
 
-          const auctionParameters = await rebalancingWrapper.getExpectedAuctionParameters(
-            btcPrice.div(new BigNumber(10 ** 18)),
-            ethPrice.div(new BigNumber(10 ** 18)),
+          const auctionParameters = await rebalancingWrapper.getExpectedBtcEthAuctionParameters(
+            btcPrice,
+            ethPrice,
             btcMultiplier,
             ethMultiplier,
             ONE_DAY_IN_SECONDS,
@@ -602,9 +602,9 @@ contract('BTCETHRebalancingManager', accounts => {
         it('updates the auction pivot price correctly', async () => {
           await subject();
 
-          const auctionParameters = await rebalancingWrapper.getExpectedAuctionParameters(
-            btcPrice.div(new BigNumber(10 ** 18)),
-            ethPrice.div(new BigNumber(10 ** 18)),
+          const auctionParameters = await rebalancingWrapper.getExpectedBtcEthAuctionParameters(
+            btcPrice,
+            ethPrice,
             btcMultiplier,
             ethMultiplier,
             ONE_DAY_IN_SECONDS,
@@ -635,7 +635,7 @@ contract('BTCETHRebalancingManager', accounts => {
             const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
             const nextSetNaturalUnit = await nextSet.naturalUnit.callAsync();
 
-            const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+            const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
               btcPrice,
               ethPrice,
               btcMultiplier,
@@ -651,7 +651,7 @@ contract('BTCETHRebalancingManager', accounts => {
             const nextSet = await rebalancingWrapper.getExpectedSetTokenAsync(nextSetAddress);
             const nextSetUnits = await nextSet.getUnits.callAsync();
 
-            const expectedNextSetParams = rebalancingWrapper.getExpectedNextSetParameters(
+            const expectedNextSetParams = rebalancingWrapper.getExpectedBtcEthNextSetParameters(
               btcPrice,
               ethPrice,
               btcMultiplier,
