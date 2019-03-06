@@ -49,7 +49,7 @@ contract BTCETHRebalancingManager {
     uint256 constant VALUE_TO_CENTS_CONVERSION = 10**16;
 
 
-    /* ============ State Variabales ============ */
+    /* ============ State Variables ============ */
 
     address public btcAddress;
     address public ethAddress;
@@ -87,8 +87,8 @@ contract BTCETHRebalancingManager {
      *      SetTokenUSDPrice = (btcMultiplier + ethMultiplier)*max(ethPrice, btcPrice)
      *
      * @param  _coreAddress             The address of the Core contract
-     * @param  _btcPriceFeedAddress     The address of BTC medianize
-     * @param  _ethPriceFeedAddress     The address of ETH medianize
+     * @param  _btcPriceFeedAddress     The address of BTC medianizer
+     * @param  _ethPriceFeedAddress     The address of ETH medianizer
      * @param  _btcAddress              The address of the wrapped BTC contract
      * @param  _ethAddress              The address of the wrapped ETH contract
      * @param  _setTokenFactory         The address of the SetTokenFactory
@@ -378,14 +378,6 @@ contract BTCETHRebalancingManager {
             units[0] = btcMultiplier;
             units[1] = ethUnits.mul(ethMultiplier);
             naturalUnit = 10**10;
-
-            // Calculate the nextSet dollar value (in cents)
-            nextSetDollarAmount = calculateSetTokenPriceUSD(
-                _btcPrice,
-                _ethPrice,
-                naturalUnit,
-                units
-            );
         } else {
             // Calculate btc units as (ethPrice/btcPrice)*100. 100 is used to add
             // precision. The increase in unit amounts is offset by increasing the
@@ -397,15 +389,15 @@ contract BTCETHRebalancingManager {
             units[0] = ethBtcPrice.mul(btcMultiplier);
             units[1] = PRICE_PRECISION.mul(DECIMAL_DIFF_MULTIPLIER).mul(ethMultiplier);
             naturalUnit = 10**12;
-
-            // Calculate the nextSet dollar value (in cents)
-            nextSetDollarAmount = calculateSetTokenPriceUSD(
-                _btcPrice,
-                _ethPrice,
-                naturalUnit,
-                units
-            );
         }
+
+        // Calculate the nextSet dollar value (in cents)
+        nextSetDollarAmount = calculateSetTokenPriceUSD(
+            _btcPrice,
+            _ethPrice,
+            naturalUnit,
+            units
+        );
 
         return (naturalUnit, nextSetDollarAmount, units);
     }

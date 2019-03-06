@@ -287,6 +287,7 @@ contract('ETHDaiRebalancingManager', accounts => {
     const DAI_PRICE: BigNumber = new BigNumber(10 ** 18);
     const DAI_DECIMALS: BigNumber = new BigNumber(10 ** 18);
     const ETH_DECIMALS: BigNumber = new BigNumber(10 ** 18);
+    const PRICE_PRECISION: BigNumber = new BigNumber(100);
 
     let initialAllocationToken: SetTokenContract;
 
@@ -379,6 +380,7 @@ contract('ETHDaiRebalancingManager', accounts => {
           daiMultiplier,
           ethMultiplier,
           DAI_DECIMALS.div(ETH_DECIMALS),
+          PRICE_PRECISION,
         );
         expect(nextSetNaturalUnit).to.be.bignumber.equal(expectedNextSetParams['naturalUnit']);
       });
@@ -396,6 +398,7 @@ contract('ETHDaiRebalancingManager', accounts => {
           daiMultiplier,
           ethMultiplier,
           DAI_DECIMALS.div(ETH_DECIMALS),
+          PRICE_PRECISION,
         );
         expect(JSON.stringify(nextSetUnits)).to.be.eql(JSON.stringify(expectedNextSetParams['units']));
       });
@@ -436,6 +439,7 @@ contract('ETHDaiRebalancingManager', accounts => {
           ethMultiplier,
           DAI_DECIMALS,
           ETH_DECIMALS,
+          PRICE_PRECISION,
           ONE_DAY_IN_SECONDS,
           initialAllocationToken,
         );
@@ -456,6 +460,7 @@ contract('ETHDaiRebalancingManager', accounts => {
           ethMultiplier,
           DAI_DECIMALS,
           ETH_DECIMALS,
+          PRICE_PRECISION,
           ONE_DAY_IN_SECONDS,
           initialAllocationToken,
         );
@@ -502,6 +507,7 @@ contract('ETHDaiRebalancingManager', accounts => {
             daiMultiplier,
             ethMultiplier,
             DAI_DECIMALS.div(ETH_DECIMALS),
+            PRICE_PRECISION,
           );
           expect(nextSetNaturalUnit).to.be.bignumber.equal(expectedNextSetParams['naturalUnit']);
         });
@@ -519,6 +525,7 @@ contract('ETHDaiRebalancingManager', accounts => {
             daiMultiplier,
             ethMultiplier,
             DAI_DECIMALS.div(ETH_DECIMALS),
+            PRICE_PRECISION,
           );
 
           expect(JSON.stringify(nextSetUnits)).to.be.eql(JSON.stringify(expectedNextSetParams['units']));
@@ -549,6 +556,7 @@ contract('ETHDaiRebalancingManager', accounts => {
             daiMultiplier,
             ethMultiplier,
             DAI_DECIMALS.div(ETH_DECIMALS),
+            PRICE_PRECISION,
           );
           expect(nextSetNaturalUnit).to.be.bignumber.equal(expectedNextSetParams['naturalUnit']);
         });
@@ -566,6 +574,7 @@ contract('ETHDaiRebalancingManager', accounts => {
             daiMultiplier,
             ethMultiplier,
             DAI_DECIMALS.div(ETH_DECIMALS),
+            PRICE_PRECISION,
           );
           expect(JSON.stringify(nextSetUnits)).to.be.eql(JSON.stringify(expectedNextSetParams['units']));
         });
@@ -580,6 +589,7 @@ contract('ETHDaiRebalancingManager', accounts => {
             ethMultiplier,
             DAI_DECIMALS,
             ETH_DECIMALS,
+            PRICE_PRECISION,
             ONE_DAY_IN_SECONDS,
             initialAllocationToken,
           );
@@ -600,6 +610,7 @@ contract('ETHDaiRebalancingManager', accounts => {
             ethMultiplier,
             DAI_DECIMALS,
             ETH_DECIMALS,
+            PRICE_PRECISION,
             ONE_DAY_IN_SECONDS,
             initialAllocationToken,
           );
@@ -634,6 +645,7 @@ contract('ETHDaiRebalancingManager', accounts => {
               daiMultiplier,
               ethMultiplier,
               DAI_DECIMALS.div(ETH_DECIMALS),
+              PRICE_PRECISION,
             );
             expect(nextSetNaturalUnit).to.be.bignumber.equal(expectedNextSetParams['naturalUnit']);
           });
@@ -651,6 +663,7 @@ contract('ETHDaiRebalancingManager', accounts => {
               daiMultiplier,
               ethMultiplier,
               DAI_DECIMALS.div(ETH_DECIMALS),
+              PRICE_PRECISION,
             );
             expect(JSON.stringify(nextSetUnits)).to.be.eql(JSON.stringify(expectedNextSetParams['units']));
           });
