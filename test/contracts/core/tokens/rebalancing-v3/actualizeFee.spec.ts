@@ -315,5 +315,4 @@ contract('RebalancingSetTokenV3: Actualize Fee', accounts => {
       });
     });
   });
-
 });
